@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/RushMarineShell.cs" id="1_rushmarine"]
+
+[node name="RushMarineShell" type="Node"]
+script = ExtResource("1_rushmarine")

@@ -1,0 +1,4 @@
+2
+# rushmarine pack history (bump this file only; the extractor, tools/extract, writes it into the manifest):
+# 1: the 1.0.7 build's mmassault.mod and mmassaultqcif.bar, unchanged, and a manifest naming them with their SHA-256
+# 2: the free General MIDI sound bank the music is played on, GeneralUser GS 2.0.3, unchanged as soundbank.sf2 when the extractor is given it

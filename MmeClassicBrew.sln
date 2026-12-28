@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core.ClassicBrew", "src\Core.ClassicBrew.csproj", "{C441A826-6045-4A05-B759-338DCE5EDF9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell.ClassicBrew", "src\Shell\Shell.ClassicBrew.csproj", "{6CA41152-0069-4F03-8BDB-D830B03FF4A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MmeClassicBrew", "standalone\MmeClassicBrew.csproj", "{691004D5-9870-41EB-B911-5E6C3DAB00BC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C441A826-6045-4A05-B759-338DCE5EDF9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C441A826-6045-4A05-B759-338DCE5EDF9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C441A826-6045-4A05-B759-338DCE5EDF9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C441A826-6045-4A05-B759-338DCE5EDF9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CA41152-0069-4F03-8BDB-D830B03FF4A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CA41152-0069-4F03-8BDB-D830B03FF4A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CA41152-0069-4F03-8BDB-D830B03FF4A9}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CA41152-0069-4F03-8BDB-D830B03FF4A9}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{691004D5-9870-41EB-B911-5E6C3DAB00BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{691004D5-9870-41EB-B911-5E6C3DAB00BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{691004D5-9870-41EB-B911-5E6C3DAB00BC}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{691004D5-9870-41EB-B911-5E6C3DAB00BC}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

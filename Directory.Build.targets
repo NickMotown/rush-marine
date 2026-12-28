@@ -1,0 +1,10 @@
+<!-- The other half of Directory.Build.props. Inside a megaman-engine checkout, its Directory.Build.targets is imported
+     unchanged: its rule that only its main gate builds holds for this repository's projects there too. Alone there is no
+     such rule, and the copied kit is given its logger, vendor/alone/Log.cs: one that writes no file
+ -->
+<Project>
+  <Import Project="$(MmeCheckout)Directory.Build.targets" Condition="'$(MmeAlone)' != 'true' and Exists('$(MmeCheckout)Directory.Build.targets')" />
+  <ItemGroup Condition="'$(MmeAlone)' == 'true' and '$(MSBuildProjectName)' == 'Core.Shared'">
+    <Compile Include="$(MSBuildThisFileDirectory)vendor/alone/Log.cs" Link="Log.cs" />
+  </ItemGroup>
+</Project>

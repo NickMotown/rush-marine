@@ -1,0 +1,22 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- The shell library (docs/decisions/2026-12-04-parts-standalone-shell.md): the Godot pieces that name no game
+       (the play view, the sound's output, the pads' actions, the log's engine bridge, the standalone host), used by the main
+       app (game/Game.csproj) and by each part's own shell. It references the kit alone, never core/Core.csproj.
+       Godot's SDK gives its nodes their generated dispatch; its script paths are off: a path is relative to this folder,
+       which no Godot project holds, and Godot then looks for res://<file>.cs, fails and logs it before making the script
+       without one (the add-on probe). The plugins initializer is off too: it writes an unused game entry point
+       (GodotPlugins.Game.Main, godotsharp_game_main_init) that only the game's own assembly needs. Its nodes are made
+       in code, never attached to a scene. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Game</RootNamespace>
+    <GodotDisabledSourceGenerators>ScriptPathAttribute;GodotPluginsInitializer</GodotDisabledSourceGenerators>
+  </PropertyGroup>
+  <!-- the filters under the GPL, left out of a build for strangers (Editions.props): src/GplFilters.cs is what names them -->
+  <ItemGroup Condition="'$(MmeGplFilters)' == 'false'">
+    <Compile Remove="src/CrtRoyale.cs;src/CrtEasymode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MmeRoot)core/Shared/Core.Shared.csproj" />
+  </ItemGroup>
+</Project>

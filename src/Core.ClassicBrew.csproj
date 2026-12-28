@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Mega Man: Rush Marine, the BREW phone game (megaman-engine's docs/project/standard.md, the
+       model of a part, family ClassicBrew: one game, so one library). Shared/Hardware holds the BREW platform: its
+       resource files and the .mod loaded into the kit's ARM CPU; the BREW runtime comes next. It
+       compiles Shared/ and the game's folder and nothing else, and references the kit alone. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Core.Games.ClassicBrew</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Shared/**/*.cs;RushMarine/**/*.cs" Exclude="**/bin/**;**/obj/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the pack's version, beside the code that reads the pack: the app reads it from this
+         assembly (PackVersions.Embedded), the extractor from its own copy of the same file -->
+    <EmbeddedResource Include="RushMarine/PackVersions/*.txt" LogicalName="pack-version-%(Filename)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MmeRoot)core/Shared/Core.Shared.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Core" />
+    <InternalsVisibleTo Include="Core.Tests" />
+    <InternalsVisibleTo Include="Core.Tests.ClassicBrew" />
+  </ItemGroup>
+</Project>

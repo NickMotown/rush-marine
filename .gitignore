@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+.vs/
+.DS_Store
+__pycache__/
+# Godot's import cache and its SDK's build folders (standalone/, src/Shell/), a standalone's exports
+.godot/
+/build/
+# the music's sound bank, fetched by a clone of its own (scripts/fetch-soundbank.sh)
+/.deps/
+# the scripts' and tools' logs
+/logs/

@@ -1,0 +1,31 @@
+<!-- The build settings of every project here, and MmeRoot, the folder the projects name megaman-engine's files by. MSBuild
+     stops at the first Directory.Build.props above a project.
+     - Alone, a clone of this repository: MmeRoot is vendor/megaman-engine, this repository's own
+       copy of the few files it compiles, and the settings are the ones below. Nothing is fetched. The copy's projects
+       reach this file too, walking up from their folder.
+     - Inside a megaman-engine checkout (repos/mme-classic-brew, a Game.sln two folders up): that checkout's own file,
+       which sets both; the copy is not compiled. -->
+<Project>
+  <PropertyGroup>
+    <MmeCheckout>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))</MmeCheckout>
+    <MmeAlone Condition="!Exists('$(MmeCheckout)Game.sln')">true</MmeAlone>
+  </PropertyGroup>
+  <Import Project="$(MmeCheckout)Directory.Build.props" Condition="'$(MmeAlone)' != 'true'" />
+  <PropertyGroup Condition="'$(MmeAlone)' == 'true'">
+    <MmeRoot>$(MSBuildThisFileDirectory)vendor/megaman-engine/</MmeRoot>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+  <!-- the exported app: optimised in every project (Godot's SDK does it in the app's own alone), and naming no folder of the
+       machine that built it; the installer's extractor is published as Release, which is optimised already -->
+  <PropertyGroup Condition="'$(MmeAlone)' == 'true' and '$(Configuration)' == 'ExportRelease'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MmeAlone)' == 'true' and ('$(Configuration)' == 'ExportRelease' or '$(Configuration)' == 'Release')">
+    <PathMap>$(MSBuildThisFileDirectory.Replace(',', ',,').Replace('=', '=='))=/_/</PathMap>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rush Marine's extractor in C#: the rushmarine pack, the player's 1.0.7 .mod and .bar copied
+       unchanged with a manifest. megaman-engine's tools/app-cli runs it (its extract command); no game references this
+       library. It embeds the very version file of the game's folder (src/RushMarine/PackVersions), without referencing
+       the game library, and takes the versions' reader from Core.Shared. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Extract.ClassicBrew</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MmeRoot)tools/extract/Kit/Extract.Kit.csproj" />
+    <ProjectReference Include="$(MmeRoot)core/Shared/Core.Shared.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../src/RushMarine/PackVersions/*.txt" LogicalName="pack-version-%(Filename)" />
+  </ItemGroup>
+  <!-- Run/ is its own project, the extractor alone: kept out of this library's glob, as in the
+       other parts' extractors -->
+  <ItemGroup>
+    <Compile Remove="Run/**" />
+    <None Remove="Run/**" />
+  </ItemGroup>
+</Project>

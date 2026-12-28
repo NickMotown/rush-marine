@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The extraction kit: what every game's C# extractor shares. It finds the player's files case-blind and
+       recognises them by their hash, writes the pack into a fresh folder and swaps it in, reports progress, and writes
+       the manifest's JSON as the Python extractors did, byte for byte. Plain .NET: no Godot, no game, nothing of the
+       composition; of main's libraries, the kit (core/Shared) alone. Each part's extractor (repos/<part>/tools/extract/Extract.<Family>.csproj) references it, and so
+       does main's tools/app-cli (the extract command). The game never references it nor any extractor. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Extract</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the kit's one scan of the games folders (core/Shared/Finding), which the official games page shares -->
+    <ProjectReference Include="$(MmeRoot)core/Shared/Core.Shared.csproj" />
+  </ItemGroup>
+</Project>

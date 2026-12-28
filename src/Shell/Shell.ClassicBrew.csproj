@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- Rush Marine's shell pieces: the phone's screen (RushMarineView), used by the main app
+       (game/Game.csproj). The same shape as megaman-engine's shell library (shell/Mme.Shell.csproj) and mme-dos's
+       Shell.Dos: Godot's SDK gives its nodes their generated dispatch; the script paths are off (a path would be relative
+       to this folder, which no Godot project holds) and so is the plugins initializer (only a game's own assembly needs
+       it). Its nodes are made in code, never attached to a scene. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Game</RootNamespace>
+    <GodotDisabledSourceGenerators>ScriptPathAttribute;GodotPluginsInitializer</GodotDisabledSourceGenerators>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MmeRoot)core/Shared/Core.Shared.csproj" />
+    <ProjectReference Include="$(MmeRoot)shell/Mme.Shell.csproj" />
+    <!-- the game library, as core/Core.csproj takes it -->
+    <ProjectReference Include="../Core.ClassicBrew.csproj" />
+  </ItemGroup>
+</Project>

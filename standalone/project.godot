@@ -1,0 +1,53 @@
+; mme-classic-brew's own app: Mega Man: Rush Marine, the BREW phone game, played alone. Its
+; rendering settings are megaman-engine's game/project.godot's (the 256x240 frame, CLAUDE.md "Display" there), the phone's
+; 176x220 screen in it at square pixels (RushMarineGame.Picture).
+
+config_version=5
+
+[application]
+
+config/name="Mega Man: Rush Marine"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.7", "C#")
+; Its own user folder (packs, saves), never megaman-engine's:
+; Windows %APPDATA%\mme-classic-brew, macOS ~/Library/Application Support/mme-classic-brew.
+config/use_custom_user_dir=true
+config/custom_user_dir_name="mme-classic-brew"
+
+[debug]
+
+; Godot's own log file (user://logs/godot.log, on by default on desktop) is off: this app writes no log.
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false
+
+[display]
+
+window/size/viewport_width=256
+window/size/viewport_height=240
+; 4x (src/Host/AppScreen.cs): the phone's 176x220 screen, 704x880.
+window/size/window_width_override=704
+window/size/window_height_override=880
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[dotnet]
+
+project/assembly_name="MmeClassicBrew"
+; Godot reads <solution_directory>/<assembly_name>.sln (the export skips C# without it) and res://<assembly_name>.csproj:
+; MmeClassicBrew.sln at the repository's root, standalone/MmeClassicBrew.csproj
+project/solution_directory="../"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=1
+common/physics_jitter_fix=0.0
+
+[rendering]
+
+; two swapchain images, as megaman-engine's (an earlier change: a third holds every frame one more vblank)
+rendering_device/vsync/swapchain_image_count=2
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true

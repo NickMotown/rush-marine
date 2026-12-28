@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The kit (docs/decisions/2026-11-20-libraries-composition-stays-in-core.md): what every game can really use
+       (core/Shared/README.md; games named only in the Mix/ and Characters/ files KitAdmissionTests lists), and nothing from outside this folder, so a part builds it from core/Shared alone.
+       Its folders: Audio, BossFights, BossRush, Characters, Checksums, Display, Fatality, Finding, Hardware (Arm, Fpu, Nes, Pc),
+       Input, Lab, Log, Mix, Pack, PackVersions, Perf, Practice, Replay, RoomRandomizer, Select, SideBands, Sim, Skins, Stats. Namespaces are the
+       folders' (Core.Sim, Core.Fpu, ...), as before the split. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the versions the kit reads itself, one file each, read by PackVersions.Embedded: the sound levels' measure
+         (GameLevels.MeasureVersion). The composition's are Core's (core/Pack/Versions), MM1-MM6's the NES layer's (mme-classic-nes, src/Shared/PackVersions), a part
+         repository's game's its library's (.claude/rules/repos.md) -->
+    <EmbeddedResource Include="PackVersions/*.txt" LogicalName="pack-version-%(Filename)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the assemblies that use an internal of the kit: Core (RunState's parts, the boss rush's setters),
+         Core.Tests (the replay's tick line, the version parser, the APU's channels) -->
+    <InternalsVisibleTo Include="Core" />
+    <InternalsVisibleTo Include="Core.Tests" />
+  </ItemGroup>
+</Project>

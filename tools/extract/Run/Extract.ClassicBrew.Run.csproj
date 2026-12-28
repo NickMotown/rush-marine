@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- This part's extract command alone (as mme-dos's): scripts/extract.sh runs
+       it with dotnet when this repository stands alone (inside megaman-engine, that checkout's cli extract runs the same
+       extractor), and scripts/export.sh publishes it self-contained beside the exported app, where the Windows installer
+       (install.ps1) runs it on the player's files. The command is megaman-engine's kit's (Extract.ExtractCli); this
+       project only names this part's extractors. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Extract.ClassicBrew.Run</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Extract.ClassicBrew.csproj" />
+  </ItemGroup>
+</Project>

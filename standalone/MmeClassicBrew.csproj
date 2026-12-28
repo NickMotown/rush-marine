@@ -1,0 +1,19 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- mme-classic-brew's own app (named MmeClassicBrew as project.godot's assembly_name: Godot builds
+       and exports res://MmeClassicBrew.csproj and requires ../MmeClassicBrew.sln): Mega Man: Rush Marine played alone,
+       its loop, screen and pad its own (src/), its run this repository's (src/Shell, the entry RushMarineRun the main app
+       uses too). $(MmeRoot) is the megaman-engine checkout this repository sits in, or, alone, this repository's copy of
+       the few files it takes from there, vendor/megaman-engine (Directory.Build.props at this repository's root). Its root
+       script is attached in Main.tscn, so the script-path generator stays on here. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>Game</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MmeRoot)core/Shared/Core.Shared.csproj" />
+    <ProjectReference Include="$(MmeRoot)shell/Mme.Shell.csproj" />
+    <ProjectReference Include="../src/Core.ClassicBrew.csproj" />
+    <ProjectReference Include="../src/Shell/Shell.ClassicBrew.csproj" />
+  </ItemGroup>
+</Project>
